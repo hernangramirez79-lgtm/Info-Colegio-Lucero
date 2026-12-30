@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Segundo año 2027</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=Fraunces:opsz,wght@9..144,600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1c14);--ink:light-dark(#14291d,#e9f2ec);--soft:light-dark(#4d6156,#a9bdb1);--line:light-dark(#d5e0d9,#2b4336);--pan:light-dark(#e8f2ec,#15291e);--green:light-dark(#0f6938,#7fd3a0);--deep:light-dark(#0f6938,#0a4a27);--sun:#f6d778;--red:light-dark(#b3261e,#ff9d92)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.1;margin:0}
+h2{font-size:clamp(26px,4vw,36px)}h3{font-size:20px}p{margin:0;max-width:68ch}
+a{color:var(--green)}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.in{max-width:1160px;margin:auto}
+button,.btn{font:600 16px "DM Sans",sans-serif;min-height:44px;padding:8px 18px;border-radius:22px;border:2px solid var(--green);background:none;color:var(--green);cursor:pointer}
+button.full{background:var(--deep);border-color:var(--deep);color:#fff}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px;box-shadow:0 0 0 2px var(--ink)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.hero{background:var(--deep);color:#fff}
+.hero .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
+h1{font-size:clamp(32px,5vw,48px)}
+.count{display:flex;align-items:center;gap:16px;margin:20px 0}
+.count b{flex:none;font:600 clamp(80px,13vw,136px)/.9 Fraunces,Georgia,serif;color:var(--sun);font-variant-numeric:lining-nums}
+.count span{font-size:19px;line-height:1.3}
+.bar{height:12px;border-radius:6px;background:#ffffff33;overflow:hidden;margin:8px 0 0}.bar i{display:block;height:100%;width:0;background:var(--sun);transition:width .3s}
+#next{background:var(--sun);color:#14291d;border-radius:20px;padding:clamp(18px,3vw,28px)}
+#next h2{font-size:24px;margin-bottom:6px}
+#nl{list-style:none;margin:0;padding:0}
+#nl li{display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;padding:12px 0;border-top:1px solid #14291d40}
+#nl li:first-child{border:0}
+#nl .d{font:600 34px/1 Fraunces,Georgia,serif}#nl .d small{display:block;font:500 14px/1.3 "DM Sans",sans-serif}
+#nl strong{display:block;line-height:1.3}#nl p{font-size:15px;line-height:1.4}
+@media(max-width:680px){.hero .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band hero"><div class="in">
+ <div>
+  <h1>Segundo año 2027</h1>
+  <div class="count"><b id="days">–</b><span id="dayt"></span></div>
+  <div id="prog">Cargando lo tildado…</div>
+  <div class="bar"><i id="pb"></i></div>
+ </div>
+ <section id="next" aria-label="Próximas alertas"><h2>Próximas alertas</h2><ul id="nl"></ul></section>
+</div></header>
+
+<style>
+.head{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin-bottom:20px}
+#cols{columns:2 340px;column-gap:48px}
+.grp{break-inside:avoid;margin:0 0 32px}
+.grp header{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;border-bottom:2px solid var(--green);padding-bottom:6px}
+.grp header em{font-style:normal;font-size:14px;color:var(--soft);margin-left:auto}
+.tag{font-size:13px;font-weight:600;padding:1px 9px;border-radius:10px;background:var(--sun);color:#14291d}.tag.all{background:var(--pan);color:var(--ink)}
+.row{display:flex;align-items:flex-start;border-bottom:1px solid var(--line)}
+.row label{display:flex;gap:12px;flex:1;padding:10px 0;min-height:44px;cursor:pointer}
+.row input{appearance:none;flex:none;width:24px;height:24px;margin:0;border:2px solid var(--green);border-radius:6px;cursor:pointer}
+.row input:checked{background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12l5 5 9-10' fill='none' stroke='%23fff' stroke-width='3.5'/%3E%3C/svg%3E") center/20px}
+.row input:disabled{opacity:.45;cursor:default}
+.row small{display:block;font-size:14px;color:var(--soft);line-height:1.4}
+.row:has(input:checked) .t{text-decoration:line-through;color:var(--soft)}
+.row button{border:0;padding:8px 6px;font-size:14px;font-weight:500;text-decoration:underline}
+.grp .note{font-size:15px;padding-top:10px}
+.todo .row:has(input:checked){display:none}
+#msg{color:var(--red);font-weight:600;margin-bottom:14px}#msg:empty{display:none}
+#con{margin-bottom:28px}#con[hidden]{display:none!important}#ce{flex-basis:100%;color:var(--red);font-weight:600}#ce:empty{display:none}
+#con,#add{margin-top:16px;display:flex;flex-wrap:wrap;gap:12px;align-items:end;background:var(--pan);border-radius:20px;padding:20px}
+#con h3,#add h3{flex-basis:100%}
+#con label,#add label{font-size:14px;font-weight:600;flex:1 1 150px}#add label:first-of-type{flex:3 1 260px}
+#con input,#add input{display:block;width:100%;font:16px "DM Sans",sans-serif;height:44px;margin-top:4px;padding:0 12px;border:1.5px solid var(--soft);border-radius:10px;background:var(--bg);color:var(--ink)}
+</style>
+<main>
+<section class="band"><div class="in">
+ <div class="head"><h2>Para ir tildando</h2><button id="flt" aria-pressed="false">Ver solo lo que falta</button></div>
+ <form id="con" hidden><h3>Conectar con la planilla</h3>
+  <label id="lu">Dirección de la aplicación web (termina en /exec)<input id="cu" type="url" autocomplete="off"></label>
+  <label>Clave familiar (hoja Config, celda B1)<input id="ck" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" required></label>
+  <button class="full">Conectar</button><p id="ce" role="status"></p></form>
+ <p id="msg" role="status"></p>
+ <div id="cols"></div>
+ <form id="add"><h3>Agregar un pendiente propio</h3>
+  <label>Qué hay que hacer<input id="nt" type="text" maxlength="140" required autocomplete="off"></label>
+  <label>Fecha (opcional, crea una alerta)<input id="nd" type="date"></label>
+  <button class="full">Agregar</button></form>
+</div></section>
+
+<style>
+.cal{background:var(--pan)}
+#tl{list-style:none;margin:0;padding:0}
+#tl li{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) auto;gap:4px 24px;padding:14px 0;border-top:1px solid var(--line);align-items:baseline}
+#tl time,#tl .w{font-weight:700;color:var(--green)}
+#tl small{display:block;color:var(--soft);font-size:15px;max-width:68ch}
+.pill{font-size:14px;font-weight:600;padding:3px 12px;border-radius:14px;border:1.5px solid var(--line);white-space:nowrap}
+.pill.soon{background:var(--sun);border-color:var(--sun);color:#14291d}.pill.now{background:light-dark(#b3261e,#ff9d92);border-color:transparent;color:light-dark(#fff,#14291d)}
+#tl li.past{opacity:.65}
+@media(max-width:600px){#tl li{grid-template-columns:minmax(0,1fr) auto}#tl li>div{grid-column:1/-1;grid-row:2}}
+</style>
+<section class="band cal"><div class="in">
+ <div class="head"><h2>Todas las fechas</h2><button id="ics" hidden>Descargar para el calendario</button></div>
+ <ul id="tl"></ul>
+</div></section>
+
+<style>
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:36px 48px}
+.info h3{border-bottom:2px solid var(--green);padding-bottom:6px;margin-bottom:12px}
+.info p+p{margin-top:12px}.info ul{margin:0;padding-left:20px}.info li{margin-bottom:8px}
+.info .k{display:inline-block;background:var(--sun);color:#14291d;border-radius:8px;padding:2px 10px;font-weight:700}
+footer{background:var(--deep);color:#fff;font-size:15px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:14px;padding:8px 18px;display:flex;gap:12px;align-items:center;max-width:92vw;min-height:48px;z-index:9}#toast[hidden]{display:none}#toast button{border:0;color:inherit;text-decoration:underline;padding:4px}
+</style>
+<section class="band"><div class="in">
+ <h2 style="margin-bottom:24px">Datos a mano</h2>
+ <div class="info">
+  <div><h3>Dónde comprar el uniforme</h3>
+   <p><strong>Johnny's Uniform</strong><br>Pedro Lagrave 270, Pilar<br>Tel. <a href="tel:+542304664174">(0230) 466-4174</a><br>WhatsApp <a href="https://wa.me/5491122817669">11 2281-7669</a><br><a href="mailto:johnnys_uniform@yahoo.com.ar">johnnys_uniform@yahoo.com.ar</a></p>
+   <p><strong>Procer</strong><br>Rivadavia 754, Pilar<br>Tel. <a href="tel:+542304423113">(0230) 442-3113</a></p></div>
+  <div><h3>Almuerzo</h3>
+   <p><strong>Vianda:</strong> se pide a <a href="https://www.gourmetba.com">www.gourmetba.com</a>, de jueves 8:00 a viernes 20:00. Consultas, directo con la empresa.</p>
+   <p><span class="k" id="gb"></span></p>
+   <p><strong>Lunchbox:</strong> se calienta en los microondas del comedor.</p>
+   <p><strong>Kiosco:</strong> abre en los recreos y en el almuerzo.</p>
+   <p><strong>Ojo con los olvidos:</strong> durante la jornada no se reciben viandas ni materiales. En ese caso puede usar el kiosco y pagar al día siguiente.</p></div>
+  <div><h3>Descuento en libros de inglés</h3>
+   <p>Comprando en Kel Ediciones hay un cupón:</p>
+   <p>Código <span class="k">636</span> &nbsp; Contraseña <span class="k">17177</span></p>
+   <p>Busquen todos los libros por ISBN para no equivocarse de edición.</p></div>
+  <div><h3>Qué pide la ficha de salud</h3>
+   <ul><li>Datos del alumno, DNI, grupo sanguíneo y factor.</li><li>Obra social o prepaga y número de afiliado.</li><li>Teléfonos de emergencia y centro asistencial para traslados, dentro de los 30 km del Colegio.</li><li>Antecedentes, alergias, asma, tratamientos y si el esquema de vacunación está completo.</li><li>Si usa PAF, tiene que llevarlo siempre en la mochila o el bolso.</li></ul></div>
+  <div><h3>Todavía falta que el Colegio informe</h3>
+   <ul><li>El cronograma de clases especiales, para saber qué días va el uniforme formal y cuáles el de Educación Física.</li><li>Los cuadernillos de las materias sin libro, que se publican para fotocopiar.</li><li>La confirmación del receso de invierno.</li><li>Materiales adicionales que pidan los docentes durante el año.</li></ul></div>
+ </div>
+</div></section>
+</main>
+<footer class="band"><div class="in"><p>Resumen familiar armado con los documentos del Colegio Lucero Norte para el ciclo 2027. No es una página oficial: ante cualquier cambio, vale lo que comunique el Colegio. Lo que tildan se guarda en la planilla de Google de la familia.</p></div></footer>
+<div id="toast" role="status" hidden><span></span><button hidden>Deshacer</button></div>
+
+<script>
+// Pegá acá, entre las comillas, la dirección de la aplicación web de Google (termina en /exec)
+const PLANILLA_URL = 'https://script.google.com/macros/s/AKfycby5dRE75koWhDO-jZ0MWVHad3vZup4cKLpjFZscF96DXXx5YmvCHUdt0fUMD2rED5lX/exec';
+</script>
+<script>
+{
+const K='segundo-2027-planilla',L={checks:[],extras:[]},$=i=>document.getElementById(i),valid=u=>/^https:\/\/script\.google\.com\/.+\/exec$/.test(u);
+let c={};try{c=JSON.parse(localStorage.getItem(K))||{}}catch{}
+let S=c.S||{checks:{},extras:{}},base=S,busy=0,ver=0,resolve,live=false;
+const keep=()=>{try{localStorage.setItem(K,JSON.stringify({url:c.url,clave:c.clave,S}))}catch{}},
+ url=()=>PLANILLA_URL.trim()||c.url||'',
+ emit=cache=>['checks','extras'].forEach(k=>L[k].forEach(f=>f({docs:Object.entries(S[k]).map(([id,v])=>({id,data:()=>v})),metadata:{fromCache:cache}}))),
+ call=async p=>{
+  // text/plain evita la consulta previa (CORS) que Google no responde
+  const r=await fetch(url(),{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...p,clave:c.clave})}),t=await r.text();
+  let j;try{j=JSON.parse(t)}catch{throw Error('html')}if(!j.ok)throw Error(j.error);return j},
+ ask=m=>{$('con').hidden=false;$('lu').hidden=!!PLANILLA_URL.trim();$('cu').required=!PLANILLA_URL.trim();$('cu').value=c.url||'';$('ce').textContent=m||'';if(!live)$('prog').textContent='Falta conectar con la planilla'},
+ why=e=>e.message==='clave'?'La clave no coincide con la de la hoja Config.':e.message==='html'?'Google no respondió como se esperaba. Revisá que la implementación tenga acceso para “Cualquier persona”.':e instanceof TypeError?'No se pudo llegar a la planilla. Revisá la dirección y la conexión.':'La planilla devolvió un error: '+e.message,
+ take=j=>{base=S={checks:j.checks,extras:j.extras};live=true;keep();emit(false)},
+ pull=async()=>{if(busy)return;const v=ver,j=await call({op:'list'});if(!busy&&v===ver)take(j)},
+ write=async(p,local)=>{busy++;ver++;S={checks:{...S.checks},extras:{...S.extras}};local(S);emit(false);
+  let j,err;try{j=await call(p)}catch(e){err=e}busy--;
+  if(!busy){if(j)take(j);else await pull().catch(()=>{S=base;emit(false)})}
+  if(err){if(err.message==='clave')ask(why(err));throw err}},
+ doc=p=>{const[col,id]=p.split('/');return{id,
+  set:v=>col==='checks'?write({op:'done',col,id,done:v.done},s=>{s.checks[id]={done:v.done}}):write({op:'add',col,id,text:v.text,date:v.date,done:v.done},s=>{s.extras[id]=v}),
+  update:v=>write({op:'done',col,id,done:v.done},s=>{s[col][id]={...s[col][id],...v}}),
+  delete:()=>write({op:'del',col,id},s=>{delete s[col][id]})}},
+ db={doc,collection:k=>({doc:()=>({id:'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)}),onSnapshot:f=>{L[k].push(f);f({docs:Object.entries(S[k]).map(([id,v])=>({id,data:()=>v})),metadata:{fromCache:!live}})}})},
+ downloads={save:async({filename,data})=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'text/calendar'}));a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5e3)}},
+ ready=new Promise(r=>resolve=r);
+window.claude={use:n=>n==='db'?ready:Promise.resolve(n==='downloads'?downloads:null)};
+$('con').onsubmit=async e=>{e.preventDefault();const b=e.target.querySelector('button'),old={...c};
+ if(!PLANILLA_URL.trim())c.url=$('cu').value.trim();c.clave=$('ck').value.trim();
+ if(!valid(url())){c=old;return $('ce').textContent='La dirección tiene que empezar con https://script.google.com y terminar en /exec.'}
+ b.disabled=true;b.textContent='Conectando…';$('ce').textContent='';
+ try{await pull();$('con').hidden=true;resolve(db)}catch(x){c=old;$('ce').textContent=why(x)}b.disabled=false;b.textContent='Conectar'};
+const again=()=>{if(url()&&c.clave&&document.visibilityState==='visible')pull().then(()=>{$('con').hidden=true;resolve(db)},x=>{if(x.message==='clave'||!live)ask(why(x))})};
+if(url()&&c.clave){resolve(db);again()}else ask();
+setInterval(again,30000);document.addEventListener('visibilitychange',again);
+}
+</script>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+// [id, texto, detalle]
+const G=[
+['Libros','2',[['lib-mat','Transforma. Matemática 2','Matemática · Kapelusz · ISBN 978-950-13-1848-7'],['lib-len','Lengua y Literatura 2. Prácticas del lenguaje (Serie “Avanza”)','Alonso, M. y otros (2016) · Kapelusz · ISBN 978-950-13-2575-1'],['lib-his','Historia 2. Fundamentales','Historia · Estrada · ISBN 978-950-01-3268-8'],['lib-ing-sb',"Optimise Stars B1, Student's Book with App and Digital Student's Book",'Inglés · Macmillan · ISBN 978-103-51-6284-0'],['lib-ing-wb','Optimise Stars B1, Workbook with Digital Workbook','Inglés · Macmillan · ISBN 978-103-51-6286-4']],'Los de inglés se usan desde la segunda semana de clases. El resto de las materias trabaja con cuadernillos para fotocopiar.'],
+['Ficha de salud','t',[['fic-datos','Completar los datos y antecedentes'],['fic-med','Firma y sello del médico','Conviene pedir el turno con tiempo'],['fic-firma','Firma, aclaración y DNI de madre, padre o tutor','Va en las dos hojas'],['fic-ent','Entregarla en el Colegio','Durante marzo, completa']],'Sin la ficha completa no puede hacer Educación Física.'],
+['Materiales generales','t',[['gen-carp','Carpeta N.º 3, A4 u oficio','Con hojas rayadas y cuadriculadas'],['gen-sep','Separadores'],['gen-fol','Folios'],['gen-lap','Bolígrafo o lapicera azul o negra'],['gen-col','Bolígrafos o marcadores de colores'],['gen-neg','Lápiz negro, goma de borrar, sacapuntas y corrector líquido'],['gen-adh','Adhesivo'],['gen-dic','Diccionario pocket Inglés-Inglés','Se usa de 1.º a 6.º año'],['gen-nom','Poner nombre, apellido y curso a todo']]],
+['Arte','2',[['art-lap','1 lápiz negro'],['art-gom','1 goma de borrar'],['art-acu','1 caja de acuarelas'],['art-rojo','1 acrílico rojo de 50 cc'],['art-azul','1 acrílico azul de 50 cc'],['art-pin','1 pincel chato mediano'],['art-ban','5 bandejas chicas descartables de telgopor'],['art-del','1 delantal grueso']]],
+['Ciencias Exactas','2',[['exa-geo','Regla, escuadra, transportador y compás'],['exa-tab','Tabla periódica','Recién para la segunda mitad del año']]],
+['Uniforme','t',[['uni-for','Uniforme formal'],['uni-edf','Uniforme de Educación Física']],'Los días de cada uno se informan más adelante.']
+];
+// inicio, fin, título, detalle, ids que la resuelven, no es fecha exacta del Colegio
+const F=[
+['2027-01-04','2027-01-15','Administración cerrada por vacaciones','Si necesitan algo de Administración, háganlo antes o después.'],
+['2027-02-10','','Vuelven docentes, coordinadores, secretarios y preceptores','Todos los niveles. Todavía sin alumnos.'],
+['2027-02-15','2027-02-24','Período de intensificación','Nivel Secundario.'],
+['2027-02-25','','Comienzo de clases de 2.º año','Ese día también empieza la Jornada Bilingüe.'],
+['2027-03-01','','Libros de inglés en clase','Se usan desde la segunda semana de clases. La fecha es estimada: es el lunes siguiente al inicio.',['lib-ing-sb','lib-ing-wb']],
+['2027-03-03','','Comienzo de la Jornada Completa','Desde este día hay que tener resuelto el almuerzo.'],
+['2027-03-31','','Último día de marzo para la ficha de salud','Firmada por el médico y por madre, padre o tutor. Sin ella no puede hacer Educación Física.',['fic-ent']],
+['2027-07-19','2027-07-30','Receso de invierno','A confirmar según el calendario oficial.'],
+['2027-09-20','2027-09-24','Receso de primavera','']
+].map((a,i)=>({id:'f'+i,a:a[0],b:a[1]||a[0],t:a[2],d:a[3],need:a[4]}));
+const ALL=G.flatMap(g=>g[2].map(x=>x[0]));
+let done={},extra=[],ready=false,db=null;
+const now=()=>{const d=new Date();return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5},
+ num=s=>{const[y,m,d]=s.split('-');return Date.UTC(y,m-1,d)/864e5},
+ fmt=(s,o)=>new Intl.DateTimeFormat('es-AR',{timeZone:'UTC',...o}).format(new Date(num(s)*864e5)),
+ when=e=>e.a===e.b?fmt(e.a,{weekday:'long',day:'numeric',month:'long'}):'Del '+(e.a.slice(5,7)===e.b.slice(5,7)?+e.a.slice(8):fmt(e.a,{day:'numeric',month:'long'}))+' al '+fmt(e.b,{day:'numeric',month:'long'});
+const row=(id,t,d,x)=>`<div class="row"><label><input type="checkbox" id="c-${esc(id)}" data-id="${esc(id)}" ${x?'data-x="1"':''} disabled><span><span class="t">${esc(t)}</span>${d?`<small>${esc(d).replace(/ISBN [\d-]+/,'<span style="white-space:nowrap">$&</span>')}</small>`:''}</span></label>${x?`<button type="button" data-del="${esc(id)}" aria-label="Quitar ${esc(t)}">Quitar</button>`:''}</div>`;
+$('cols').innerHTML=G.map((g,i)=>`<section class="grp"><header><h3>${g[0]}</h3><span class="tag ${g[1]==='t'?'all':''}">${g[1]==='t'?'Todos los años':'2.º año'}</span><em id="n${i}"></em></header>${g[2].map(x=>row(...x)).join('')}${g[3]?`<p class="note">${g[3]}</p>`:''}</section>`).join('')+'<section class="grp" id="mine" hidden><header><h3>Agregados por la familia</h3><em id="nx"></em></header><div id="ml"></div></section>';
+const events=()=>[...F.map(e=>({...e,ok:!!e.need&&e.need.every(i=>done[i])})),...extra.filter(e=>/^\d{4}-\d\d-\d\d$/.test(e.date)).map(e=>({id:'x'+e.id,a:e.date,b:e.date,t:e.text,d:'Agregado por la familia.',ok:!!e.done,own:1}))].sort((p,q)=>p.a<q.a?-1:p.a>q.a?1:0);
+const left=e=>{const n=now(),a=num(e.a)-n,b=num(e.b)-n;return e.ok?['Listo','']:b<0?(e.own||e.need?['Vencida','now']:['Ya pasó','']):a<=0?[a===b?'Hoy':b===0?'Termina hoy':'En curso','now']:a===1?['Mañana','now']:['En '+a+' días',a<=7?'now':a<=30?'soon':'']};
+let mineKey='';
+const draw=()=>{
+ const key=JSON.stringify(extra.map(e=>[e.id,e.text,e.date]));
+ if(key!==mineKey){mineKey=key;$('ml').innerHTML=extra.map(e=>row(e.id,e.text,/^\d{4}-\d\d-\d\d$/.test(e.date)?when({a:e.date,b:e.date}):'',1)).join('')}
+ $('mine').hidden=!extra.length;
+ document.querySelectorAll('#cols input').forEach(c=>{const v=c.dataset.x?!!extra.find(e=>e.id===c.dataset.id)?.done:!!done[c.dataset.id];if(c.checked!==v)c.checked=v;c.disabled=!ready});
+ G.forEach((g,i)=>{const k=g[2].filter(x=>done[x[0]]).length;$('n'+i).textContent=ready?(k===g[2].length?'Completo':k+' de '+g[2].length):''});
+ const xd=extra.filter(e=>e.done).length;$('nx').textContent=xd+' de '+extra.length;
+ const tot=ALL.length+extra.length,k=ALL.filter(i=>done[i]).length+xd;
+ if(ready){$('prog').textContent=k===tot?'Está todo listo':`${k} de ${tot} cosas listas, faltan ${tot-k}`;$('pb').style.width=k/tot*100+'%'}
+ const n=num('2027-02-25')-now();
+ $('days').textContent=n>0?n:n===0?'Hoy':'✓';$('dayt').textContent=n>0?(n===1?'día':'días')+' para el comienzo de clases, el jueves 25 de febrero':n===0?'empiezan las clases':'Las clases ya empezaron';
+ const ev=events(),act=ev.filter(e=>!e.ok&&(num(e.b)>=now()||e.own||e.need));
+ $('nl').innerHTML=act.slice(0,4).map(e=>{const[l]=left(e),a=num(e.a)-now();return`<li><div class="d">${a>1?a+'<small>días</small>':`<small style="font-weight:700;font-size:16px">${l}</small>`}</div><div><strong>${esc(e.t)}</strong><p>${esc(when(e))}</p></div></li>`}).join('')||'<li style="display:block">No hay alertas pendientes.</li>';
+ $('tl').innerHTML=ev.map(e=>{const[l,c]=left(e);return`<li class="${l==='Ya pasó'||l==='Listo'?'past':''}"><span class="w">${esc(when(e)[0].toUpperCase()+when(e).slice(1))}</span><div><strong>${esc(e.t)}</strong>${e.d?`<small>${esc(e.d)}</small>`:''}</div><span class="pill ${c}">${l}</span></li>`}).join('');
+ const d=new Date(),w=d.getDay(),h=d.getHours(),open=(w===4&&h>=8)||(w===5&&h<20);
+ $('gb').textContent=now()<num('2027-02-25')?'Para el inicio de la Jornada Completa: pedir entre el jueves 25 y el viernes 26 de febrero':open?'Pedidos abiertos hasta el viernes a las 20:00':'Pedidos cerrados: abren el jueves a las 8:00';
+};
+draw();setInterval(draw,6e4);
+let tt;const toast=(m,undo)=>{const b=$('toast');b.firstChild.textContent=m;b.lastChild.hidden=!undo;b.lastChild.onclick=()=>{b.hidden=true;undo()};b.hidden=false;clearTimeout(tt);tt=setTimeout(()=>b.hidden=true,7000)};
+const q={},save=(p,f)=>q[p]=(q[p]||Promise.resolve()).then(()=>f(db.doc(p))).then(()=>true,()=>{draw();toast('No se pudo guardar en la planilla. Revisá la conexión y probá de nuevo.');return false});
+$('cols').addEventListener('change',e=>{const c=e.target,id=c.dataset.id,v=c.checked;if(!id||!db)return;
+ if(c.dataset.x){const x=extra.find(o=>o.id===id);if(x)save('extras/'+id,r=>r.update({done:v}))}else save('checks/'+id,r=>r.set({done:v,at:Date.now()}))});
+$('cols').addEventListener('click',e=>{const id=e.target.dataset?.del;if(!id||!db)return;const{id:_,...old}=extra.find(o=>o.id===id);
+ save('extras/'+id,r=>r.delete()).then(ok=>ok&&toast('Pendiente quitado',()=>save('extras/'+id,r=>r.set(old))))});
+$('flt').onclick=e=>{const on=$('cols').classList.toggle('todo');e.target.setAttribute('aria-pressed',on);e.target.textContent=on?'Ver todo':'Ver solo lo que falta'};
+$('add').onsubmit=e=>{e.preventDefault();const t=$('nt').value.trim(),d=$('nd').value;if(!t)return;if(!ready)return toast('Todavía no hay conexión para guardar.');
+ const id=db.collection('extras').doc().id;save('extras/'+id,r=>r.set({text:t,date:d,done:false,at:Date.now()})).then(ok=>{if(ok){$('add').reset();toast('Pendiente agregado')}})};
+(async()=>{
+ let slow;const arm=()=>slow=setTimeout(()=>{$('msg').textContent='No pudimos cargar lo tildado todavía. Sigue intentando.';$('prog').textContent='Sin conexión con lo guardado'},10000);
+ const fail=()=>{clearTimeout(slow);ready=false;draw();$('prog').textContent='';$('msg').textContent='No se pudo conectar con la planilla.'};
+ try{db=await window.claude?.use('db')}catch{}
+ if(!db)return fail();arm();
+ let a=0,b=0;const go=()=>{if(a&&b){clearTimeout(slow);ready=true;$('msg').textContent=''}draw()};
+ db.collection('checks').onSnapshot(s=>{done={};s.docs.forEach(d=>done[d.id]=!!d.data().done);a=a||!s.metadata.fromCache;go()},fail);
+ db.collection('extras').onSnapshot(s=>{extra=s.docs.map(d=>{const v=d.data();return{...v,text:String(v.text??''),date:String(v.date??''),id:d.id}}).sort((x,y)=>(x.at||0)-(y.at||0));b=b||!s.metadata.fromCache;go()},fail);
+})();
+(async()=>{let dl;try{dl=await window.claude?.use('downloads')}catch{}if(!dl)return;$('ics').hidden=false;
+ $('ics').onclick=()=>{const p=s=>s.replace(/-/g,''),x=s=>String(s).replace(/[\\;,]/g,'\\$&').replace(/\n/g,'\\n'),nx=s=>new Date((num(s)+1)*864e5).toISOString().slice(0,10),al=n=>['BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Recordatorio','TRIGGER:-P'+n+'D','END:VALARM'];
+  const o=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Segundo 2027//ES',...events().filter(e=>!e.ok&&num(e.b)>=now()).flatMap(e=>['BEGIN:VEVENT','UID:'+e.id+'@segundo-2027','DTSTAMP:'+new Date().toISOString().replace(/[-:]|\.\d+/g,''),'DTSTART;VALUE=DATE:'+p(e.a),'DTEND;VALUE=DATE:'+p(nx(e.b)),'SUMMARY:'+x(e.t),'DESCRIPTION:'+x(e.d),...al(7),...al(1),'END:VEVENT']),'END:VCALENDAR',''];
+  dl.save({filename:'segundo-2027.ics',data:o.join('\r\n')}).then(()=>toast('Abrí el archivo para sumar las fechas a tu calendario'),e=>e.code!=='declined'&&toast('No se pudo descargar en esta vista.'))}})();
+// conserva lo escrito en el formulario si la página se actualiza
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({t:$('nt').value,d:$('nd').value}));hot?.ready?.(s=>{if(s?.t)$('nt').value=s.t;if(s?.d)$('nd').value=s.d});
+}
+</script>
+</body>
+</html>
